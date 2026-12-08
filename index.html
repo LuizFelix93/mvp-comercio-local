@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166534">
+  <title>Mercadinho - Controle de vendas e estoque</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark">M</span>
+      <div><strong>Mercadinho</strong><small>Controle simples</small></div>
+    </div>
+    <nav aria-label="Navegação principal">
+      <button class="nav-item active" data-view="dashboard">Início</button>
+      <button class="nav-item" data-view="products">Produtos</button>
+      <button class="nav-item" data-view="sales">Vendas</button>
+      <button class="nav-item" data-view="history">Histórico</button>
+    </nav>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Abrir menu">☰</button>
+      <div>
+        <p class="eyebrow">Visão geral</p>
+        <h1 id="pageTitle">Painel</h1>
+      </div>
+    </header>
+
+    <section class="content">
+      <div id="dashboardView" class="view active">
+        <div class="metrics">
+          <article class="metric"><span>Produtos cadastrados</span><strong id="productCount">0</strong></article>
+          <article class="metric"><span>Itens em estoque</span><strong id="stockCount">0</strong></article>
+          <article class="metric"><span>Vendas realizadas</span><strong id="saleCount">0</strong></article>
+          <article class="metric"><span>Valor vendido</span><strong id="revenueValue">R$ 0,00</strong></article>
+        </div>
+        <div class="grid-two">
+          <article class="panel">
+            <div class="panel-heading"><h2>Estoque baixo</h2><button class="link-button" data-go="products">Ver produtos</button></div>
+            <div id="lowStockList" class="list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-heading"><h2>Últimas vendas</h2><button class="link-button" data-go="history">Ver histórico</button></div>
+            <div id="recentSalesList" class="list"></div>
+          </article>
+        </div>
+      </div>
+
+      <div id="productsView" class="view">
+        <div class="toolbar">
+          <input id="productSearch" type="search" placeholder="Buscar produto..." aria-label="Buscar produto">
+          <button class="primary" id="newProductButton">Novo produto</button>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Mínimo</th><th>Ações</th></tr></thead>
+              <tbody id="productsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="salesView" class="view">
+        <div class="sale-layout">
+          <article class="panel">
+            <h2>Registrar venda</h2>
+            <form id="saleForm">
+              <label>Produto
+                <select id="saleProduct" required></select>
+              </label>
+              <label>Quantidade
+                <input id="saleQuantity" type="number" min="1" value="1" required>
+              </label>
+              <button class="primary" type="submit">Adicionar à venda</button>
+            </form>
+            <div id="saleItems" class="sale-items"></div>
+          </article>
+          <article class="panel sale-summary">
+            <h2>Resumo</h2>
+            <div class="summary-row"><span>Total de itens</span><strong id="saleItemCount">0</strong></div>
+            <div class="summary-row total"><span>Total da venda</span><strong id="saleTotal">R$ 0,00</strong></div>
+            <button class="primary full" id="finishSaleButton" disabled>Finalizar venda</button>
+          </article>
+        </div>
+      </div>
+
+      <div id="historyView" class="view">
+        <div class="toolbar">
+          <input id="historySearch" type="search" placeholder="Buscar venda..." aria-label="Buscar venda">
+        </div>
+        <div class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Data</th><th>Itens</th><th>Total</th><th>Detalhes</th></tr></thead>
+              <tbody id="salesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="productDialog">
+    <form id="productForm" method="dialog">
+      <div class="dialog-heading"><h2 id="productDialogTitle">Novo produto</h2><button type="button" class="icon-button" id="closeDialog" aria-label="Fechar">×</button></div>
+      <input id="productId" type="hidden">
+      <label>Nome do produto<input id="productName" required maxlength="80"></label>
+      <label>Categoria<input id="productCategory" maxlength="40" placeholder="Ex.: Bebidas"></label>
+      <div class="form-grid">
+        <label>Preço (R$)<input id="productPrice" type="number" min="0" step="0.01" required></label>
+        <label>Quantidade<input id="productQuantity" type="number" min="0" step="1" required></label>
+      </div>
+      <label>Quantidade mínima<input id="productMinimum" type="number" min="0" step="1" value="5" required></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelProduct">Cancelar</button><button type="submit" class="primary">Salvar produto</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
